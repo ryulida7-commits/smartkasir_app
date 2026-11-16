@@ -1,9 +1,11 @@
-// Mengimpor pustaka antarmuka Material Design utama dari Flutter
+// Mengimpor pustaka dasar antarmuka Flutter Material 3
 import 'package:flutter/material.dart';
-// Mengimpor halaman DashboardPage untuk ditampilkan pada tab menu pertama (Beranda)
+// Mengimpor layar Tab 0: Beranda & Katalog Produk (Modul M11)
 import 'dashboard_page.dart';
+// Mengimpor layar Tab 3: Profil Toko & Kelola Staf Karyawan (Modul M12)
+import 'profil_toko_page.dart';
 
-// Komponen MainNavigationPage: Mengelola status tab menu yang sedang aktif
+// Widget berstatus untuk mengelola kerangka navigasi bawah (BottomNavigationBar)
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
 
@@ -12,77 +14,58 @@ class MainNavigationPage extends StatefulWidget {
 }
 
 class _MainNavigationPageState extends State<MainNavigationPage> {
-  // Variabel indeks tab yang sedang aktif dipilih pengguna (0 = Beranda)
   int _currentIndex = 0;
 
-  // Koleksi layar halaman menu operasional kasir
   final List<Widget> _pages = [
-    const DashboardPage(), // Indeks 0: Halaman Dashboard Katalog Kasir
-    const Center(
-      child: Text('Menu 2: Transaksi Kasir POS (Modul M14)',
-          style: TextStyle(fontSize: 16)),
-    ), // Indeks 1: POS Kasir
-    const Center(
-      child: Text('Menu 3: Riwayat Penjualan & Laporan (Modul M12)',
-          style: TextStyle(fontSize: 16)),
-    ), // Indeks 2: Riwayat
-    const Center(
-      child: Text('Menu 4: Profil Toko & Pengaturan (Modul M12)',
-          style: TextStyle(fontSize: 16)),
-    ), // Indeks 3: Pengaturan Toko
+    const DashboardPage(),
+    const Center(child: Text('Menu 2: Transaksi Kasir POS (Modul M14)', style: TextStyle(fontSize: 16))),
+    const Center(child: Text('Menu 3: Riwayat Penjualan & Laporan (Modul M14)', style: TextStyle(fontSize: 16))),
+    const ProfilTokoPage(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Menampilkan widget halaman secara dinamis sesuai indeks _currentIndex
       body: _pages[_currentIndex],
-      // Pembungkus bilah navigasi bawah dengan efek bayangan
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
+              color: Colors.black.withValues(alpha: 0.08),
               blurRadius: 10,
-              color: Colors.black.withOpacity(0.08),
-              offset: const Offset(0, -2), // Bayangan mengarah ke atas
+              offset: const Offset(0, -2),
             ),
           ],
         ),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
           onTap: (index) {
-            // Memperbarui state indeks aktif dan me-render ulang halaman
             setState(() {
               _currentIndex = index;
             });
           },
-          type: BottomNavigationBarType.fixed, // Mengunci lebar 4 tab agar tidak bergeser
+          type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
-          selectedItemColor: const Color(0xFF1E3A8A), // Warna tab aktif (Biru Navy)
-          unselectedItemColor: Colors.grey.shade500, // Warna tab pasif (Abu-abu)
-          selectedLabelStyle:
-              const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
+          selectedItemColor: const Color(0xFF1E3A8A),
+          unselectedItemColor: Colors.grey.shade500,
+          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
           unselectedLabelStyle: const TextStyle(fontSize: 10),
           items: const [
-            // Tab 1: Beranda Toko
             BottomNavigationBarItem(
               icon: Icon(Icons.storefront_outlined),
               activeIcon: Icon(Icons.storefront),
               label: 'Beranda',
             ),
-            // Tab 2: Kasir POS
             BottomNavigationBarItem(
               icon: Icon(Icons.shopping_cart_outlined),
               activeIcon: Icon(Icons.shopping_cart),
               label: 'Kasir',
             ),
-            // Tab 3: Riwayat Transaksi
             BottomNavigationBarItem(
               icon: Icon(Icons.receipt_long_outlined),
               activeIcon: Icon(Icons.receipt_long),
               label: 'Riwayat',
             ),
-            // Tab 4: Profil Toko & Pengaturan
             BottomNavigationBarItem(
               icon: Icon(Icons.store_outlined),
               activeIcon: Icon(Icons.store),

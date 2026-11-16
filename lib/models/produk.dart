@@ -74,7 +74,7 @@ final List<Produk> produkAwalSQLite = [
     hargaBeli: 8000,
     hargaJual: 15000,
     stok: 5,
-    gambarUrl: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500',
+    gambarUrl: 'https://rri-portal-app-assets.obs.ap-southeast-4.myhuaweicloud.com/upload/berita/image/semarang/thumbs/full_1773710414185680_cfe941a070_berita_semarang.webp',
   ),
   const Produk(
     kodeProduk: 'PRD-003',
@@ -83,7 +83,7 @@ final List<Produk> produkAwalSQLite = [
     hargaBeli: 12000,
     hargaJual: 22000,
     stok: 0,
-    gambarUrl: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=500',
+    gambarUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_LOD2CDPglovld6WwHjNUY_ZExnYKL9AsbPUfIMXttr5jz_I1Ep9MzUjb&s=10',
   ),
   const Produk(
     kodeProduk: 'PRD-004',
@@ -92,7 +92,7 @@ final List<Produk> produkAwalSQLite = [
     hargaBeli: 15000,
     hargaJual: 25000,
     stok: 12,
-    gambarUrl: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500',
+    gambarUrl: 'https://cdn.yummy.co.id/content-images/images/20210909/UavJxpYpcGZJOEXhAkrPTCkmlp9TNwyZ-31363331313838373339d41d8cd98f00b204e9800998ecf8427e.jpg?x-oss-process=image/resize,w_600,h_600,m_fill,image/format,webp',
     diskonPersen: 10,
   ),
   const Produk(
@@ -102,7 +102,7 @@ final List<Produk> produkAwalSQLite = [
     hargaBeli: 6000,
     hargaJual: 12000,
     stok: 30,
-    gambarUrl: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500',
+    gambarUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKW337-cudURJZC9eMdZFE4YvOelRouW42JydBErTwlgp1RgeTdmArf5U&s=10',
   ),
   const Produk(
     kodeProduk: 'PRD-006',
@@ -111,6 +111,6 @@ final List<Produk> produkAwalSQLite = [
     hargaBeli: 7000,
     hargaJual: 14000,
     stok: 8,
-    gambarUrl: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=500',
+    gambarUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZJ6WXXgJI1kYE8WUdZO19bCNvltYBZP-263-G0psW0LcpVykdm06Cgbnn&s=10',
   ),
 ];
